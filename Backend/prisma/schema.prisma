@@ -1,0 +1,150 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model carouseltable {
+  id          Int    @id @default(autoincrement())
+  title       String @db.VarChar(255)
+  description String @db.Text
+  image       String @db.VarChar(500)
+
+  @@map("carouseltable")
+}
+
+model eventdata {
+  id                  Int       @id @default(autoincrement())
+  team_name           String    @db.VarChar(255)
+  team_leader_name    String    @db.VarChar(255)
+  team_leader_email   String    @db.VarChar(255)
+  team_leader_phone   String?   @db.VarChar(20)
+  members             Json
+  category            String    @db.VarChar(255)
+  project_name        String    @db.VarChar(255)
+  project_description String    @db.Text
+  github              String    @db.VarChar(255)
+  linkedin            String    @db.VarChar(255)
+  project_proposal    String?   @db.VarChar(255)
+  created_at          DateTime? @default(now()) @db.Timestamp(0)
+
+  @@map("eventdata")
+}
+
+model events {
+  id                 Int       @id @default(autoincrement())
+  title              String    @db.VarChar(255)
+  date               DateTime  @db.DateTime(0)
+  location           String    @db.VarChar(255)
+  participants       String    @db.VarChar(100)
+  prize_pool         String    @db.VarChar(100)
+  entry_fee          String    @db.VarChar(100)
+  categories         String    @db.VarChar(255)
+  about              String    @db.Text
+  image              String    @db.VarChar(255)
+  rules_guidelines   String?   @db.Text
+  registration_start DateTime? @db.DateTime(0)
+  registration_end   DateTime? @db.DateTime(0)
+  event_start        DateTime? @db.DateTime(0)
+  event_end          DateTime? @db.DateTime(0)
+
+
+  @@map("events")
+}
+
+model join_us {
+  id               Int       @id @default(autoincrement())
+  full_name        String    @db.VarChar(255)
+  email            String    @db.VarChar(255)
+  phone            String?   @db.VarChar(20)
+  college_name     String?   @db.VarChar(255)
+  course_stream    String?   @db.VarChar(255)
+  year_of_study    String?   @db.VarChar(20)
+  skills           String?   @db.Text
+  interests        String?   @db.Text
+  motivation       String?   @db.Text
+  github_url       String?   @db.VarChar(255)
+  linkedin_url     String?   @db.VarChar(255)
+  website_url      String?   @db.VarChar(255)
+  team_preferences String?   @db.Text
+  created_at       DateTime? @default(now()) @db.Timestamp(0)
+  status           String?   @default("pending") @db.VarChar(20)
+
+
+  @@map("join_us")
+}
+
+model otps {
+  id         Int      @id @default(autoincrement())
+  email      String   @db.VarChar(255)
+  otp        String   @db.VarChar(10)
+  expires_at DateTime @db.DateTime(0)
+
+  @@map("otps")
+}
+
+model sponsors {
+  id      Int    @id @default(autoincrement())
+  name    String @db.VarChar(255)
+  logo    String @db.VarChar(255)
+  website String @db.VarChar(255)
+
+
+  @@map("sponsors")
+}
+
+model team {
+  id       Int     @id @default(autoincrement())
+  name     String? @db.VarChar(100)
+  role     String? @db.VarChar(100)
+  image    String? @db.VarChar(255)
+  github   String? @db.VarChar(255)
+  linkedin String? @db.VarChar(255)
+
+
+  @@map("team")
+}
+
+model users {
+  id         Int       @id @default(autoincrement())
+  name       String    @db.VarChar(255)
+  email      String    @unique(map: "email") @db.VarChar(255)
+  phone      String    @unique(map: "phone") @db.VarChar(15)
+  password   String    @db.VarChar(255)
+  bio        String?   @db.Text
+  location   String?   @default("") @db.VarChar(255)
+  avatar     String?   @default("") @db.VarChar(500)
+  join_date  DateTime? @default(now()) @db.DateTime(0)
+  created_at DateTime? @default(now()) @db.DateTime(0)
+  updated_at DateTime? @default(now()) @db.DateTime(0)
+
+  @@map("users")
+}
+
+model users1 {
+  id       Int     @id @default(autoincrement())
+  name     String  @db.VarChar(255)
+  email    String  @unique(map: "email") @db.VarChar(255)
+  phone    String  @unique(map: "phone") @db.VarChar(15)
+  password String  @db.VarChar(255)
+  bio      String? @db.Text
+  location String? @db.VarChar(255)
+  avatar   String? @db.VarChar(255)
+}
+
+model vlogs {
+  id            BigInt    @id @unique(map: "id") @default(autoincrement()) @db.UnsignedBigInt
+  title         String    @db.Text
+  video_url     String    @db.Text
+  thumbnail_url String    @db.Text
+  duration      String    @db.Text
+  views         Int?      @default(0)
+  likes         Int?      @default(0)
+  created_at    DateTime? @default(now()) @db.Timestamp(0)
+
+
+  @@map("vlogs")
+}
